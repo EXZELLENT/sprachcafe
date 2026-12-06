@@ -42,6 +42,7 @@
         <a class="btn btn-amber" href="#register">Save my free seat</a>
         <a class="textlink" href="#programme">See the programme</a>
       </div>
+      <p class="hero-pass">Were you sent a VIP pass? <a href="#register" class="js-pass">Activate it here</a>.</p>
     </div>
 
     <div class="receipt-holder">
@@ -157,14 +158,21 @@
         <div><dt>Where</dt><dd>Café Madame<small>Mehringplatz 10, Kreuzberg</small></dd></div>
         <div><dt>Price</dt><dd>Free entry<small>Drinks at café prices</small></dd></div>
         <div><dt>Level</dt><dd>Beginners to fluent</dd></div>
+        <div><dt>VIP pass</dt><dd>Guaranteed reserved seat<small>Enter your serial number in the form to activate it</small></dd></div>
       </dl>
     </div>
 
     <div class="slip">
       <div id="sc-form-wrap">
         <form id="sc-form" novalidate>
-          <p class="slip-title">Register for Mon 7 Dec</p>
-          <p class="slip-sub">20 free seats · first come, first served</p>
+          <p class="slip-title" id="sc-title">Register for Mon 7 Dec</p>
+          <p class="slip-sub" id="sc-sub">20 free seats · first come, first served</p>
+
+          <div class="pass" id="sc-pass-box">
+            <label for="sc-pass">VIP pass serial <span>(only if you were sent a pass)</span></label>
+            <input id="sc-pass" name="pass_serial" placeholder="SC-GLD-0002" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="sc-pass-note">
+            <p class="pass-note" id="sc-pass-note" aria-live="polite">The number is printed on your pass. No pass? Leave this empty.</p>
+          </div>
 
           <div class="field">
             <label for="sc-name">Your name</label>
@@ -217,7 +225,7 @@
       <div class="done" id="sc-done" hidden tabindex="-1">
         <p class="done-mark" lang="de">Bis Montag!</p>
         <h3 id="sc-done-title">See you there!</h3>
-        <p>Thanks, we have your registration. We will email you the details before the event.</p>
+        <p id="sc-done-text">Thanks, we have your registration. We will email you the details before the event.</p>
         <p class="ticket">Mon 7 December · 17:00–19:00<br>Café Madame, Mehringplatz 10, Berlin-Kreuzberg</p>
         <button class="linkbtn textlink" type="button" id="sc-reset">Register someone else</button>
       </div>
@@ -260,6 +268,10 @@
         <p>We may take a few photos for our channels. Tick the box when you register and we'll keep you out of them.</p>
       </details>
       <details>
+        <summary>I was sent a VIP pass. What do I do?</summary>
+        <p>Enter the serial number printed on your pass when you register. That activates your guaranteed reserved seat. We validate the pass at the door, and your Sprachwerk discount is redeemed privately at the event.</p>
+      </details>
+      <details>
         <summary>Can I cancel?</summary>
         <p>Yes. Reply to our email or write to <a class="js-contact" href="mailto:contact@exzellent.co">contact@exzellent.co</a>, so your seat goes to someone on the waitlist.</p>
       </details>
@@ -292,11 +304,56 @@
 var WEB3FORMS_KEY = "";
 var CONTACT_EMAIL = "contact@exzellent.co";
 var EVENT_NAME = "Sprach Café Berlin #1, 7 Dec 2026";
+// VIP passes: the three letters in the middle of the serial (SC-GLD-0002) name the tier.
+var PASS_TIERS = {
+  SLV: { name: 'Silver', off: '20%' },
+  GLD: { name: 'Gold', off: '40%' },
+  DMD: { name: 'Diamond', off: '50%' },
+  DIA: { name: 'Diamond', off: '50%' }
+};
 // --------------------------------------------------------------------------
 (function () {
   var form = document.getElementById('sc-form'), wrap = document.getElementById('sc-form-wrap'),
       done = document.getElementById('sc-done'), err = document.getElementById('sc-error'),
       btn = document.getElementById('sc-submit'), label = btn.textContent;
+
+  var passIn = document.getElementById('sc-pass'), passBox = document.getElementById('sc-pass-box'),
+      passNote = document.getElementById('sc-pass-note'), title = document.getElementById('sc-title'),
+      sub = document.getElementById('sc-sub'), doneText = document.getElementById('sc-done-text'),
+      title0 = title.textContent, sub0 = sub.textContent, note0 = passNote.textContent, doneText0 = doneText.textContent;
+
+  // "sc gld 0002" -> { serial: "SC-GLD-0002", tier: {...} }, or null when it is not a pass serial.
+  function readPass(raw) {
+    var m = /^SC([A-Z]{3})(\d{4})$/.exec(String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
+    if (!m || !PASS_TIERS[m[1]]) return null;
+    return { serial: 'SC-' + m[1] + '-' + m[2], tier: PASS_TIERS[m[1]] };
+  }
+  function showPass(strict) {
+    var raw = passIn.value.trim(), p = readPass(raw);
+    passBox.classList.toggle('is-valid', !!p);
+    passBox.classList.toggle('is-bad', !p && !!raw && strict);
+    if (p) {
+      passIn.value = p.serial;
+      passNote.textContent = p.tier.name + ' VIP pass. Guaranteed reserved seat, and ' + p.tier.off + ' off Sprachwerk, redeemed privately at the event.';
+      title.textContent = 'Activate your ' + p.tier.name + ' pass';
+      sub.textContent = 'Guaranteed reserved seat · validated at the event';
+      label = 'Activate my pass';
+    } else {
+      passNote.textContent = raw && strict ? 'That does not look like a pass serial. It is printed on your pass, like SC-GLD-0002.' : note0;
+      title.textContent = title0; sub.textContent = sub0; label = 'Save my free seat';
+    }
+    if (!btn.disabled) btn.textContent = label;
+    return p;
+  }
+  passIn.addEventListener('input', function () { showPass(false); });
+  passIn.addEventListener('blur', function () { showPass(true); });
+
+  // A link like ?pass=SC-GLD-0002 fills the serial in; "Activate it here" jumps to the field.
+  var fromLink = new URLSearchParams(location.search).get('pass');
+  if (fromLink) { passIn.value = fromLink; showPass(true); document.getElementById('register').scrollIntoView(); }
+  document.querySelectorAll('.js-pass').forEach(function (a) {
+    a.addEventListener('click', function () { setTimeout(function () { passIn.focus(); }, 0); });
+  });
 
   function fail(msg, withMail) {
     err.textContent = msg;
@@ -311,6 +368,8 @@ var EVENT_NAME = "Sprach Café Berlin #1, 7 Dec 2026";
 
   form.addEventListener('submit', function (e) {
     e.preventDefault(); err.hidden = true;
+    var pass = showPass(true);
+    if (passIn.value.trim() && !pass) { fail('Please check your pass serial, or clear the field to register without a pass.'); passIn.focus(); return; }
     if (!form.checkValidity()) {
       var bad = form.querySelector(':invalid');
       fail(bad.id === 'sc-level' ? 'Please choose your German level.' :
@@ -325,7 +384,11 @@ var EVENT_NAME = "Sprach Café Berlin #1, 7 Dec 2026";
     var q = new URLSearchParams(location.search);
     ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) data[k] = q.get(k); });
     data.access_key = WEB3FORMS_KEY;
-    data.subject = 'Sprach Café signup: ' + data.name + ' (' + data.german_level + ')';
+    if (pass) { data.pass_serial = pass.serial; data.pass_tier = pass.tier.name; data.pass_discount = pass.tier.off + ' off Sprachwerk'; }
+    else { delete data.pass_serial; }
+    data.subject = pass
+      ? 'Sprach Café VIP pass ' + pass.serial + ' (' + pass.tier.name + '): ' + data.name
+      : 'Sprach Café signup: ' + data.name + ' (' + data.german_level + ')';
     data.from_name = 'Sprach Café Berlin';
 
     btn.disabled = true; btn.textContent = 'Sending…';
@@ -337,14 +400,19 @@ var EVENT_NAME = "Sprach Café Berlin #1, 7 Dec 2026";
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(r.status); }); })
       .then(function () {
         var n = (data.name || '').trim();
-        document.getElementById('sc-done-title').textContent = n ? 'See you there, ' + n + '!' : 'See you there!';
+        document.getElementById('sc-done-title').textContent = pass
+          ? 'Your ' + pass.tier.name + ' pass is activated' + (n ? ', ' + n : '') + '!'
+          : (n ? 'See you there, ' + n + '!' : 'See you there!');
+        doneText.textContent = pass
+          ? 'Your reserved seat is on our list under pass ' + pass.serial + '. Show the pass at the door, where we validate it. Your ' + pass.tier.off + ' Sprachwerk discount is redeemed privately at the event.'
+          : doneText0;
         wrap.hidden = true; done.hidden = false; done.focus(); done.scrollIntoView({ block: 'center' });
       })
       .catch(function () { fail('Sorry, that did not go through. Please try again, or write to', true); });
   });
 
   document.getElementById('sc-reset').addEventListener('click', function () {
-    form.reset(); btn.disabled = false; btn.textContent = label; done.hidden = true; wrap.hidden = false;
+    form.reset(); showPass(false); btn.disabled = false; btn.textContent = label; done.hidden = true; wrap.hidden = false;
     document.getElementById('sc-name').focus();
   });
 })();
