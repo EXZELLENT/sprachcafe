@@ -12,9 +12,8 @@
 <meta property="og:description" content="Meet people. Speak German. Feel at home. Free German meetups for newcomers in Berlin and Cottbus.">
 <meta name="theme-color" content="#1A1128">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,7 +22,7 @@
 <header class="night" id="top">
   <div class="wrap masthead">
     <a class="brand" href="#top">
-      <img src="logo.svg" alt="Sprachcafé" width="114" height="46">
+      <img src="logo.svg" alt="Sprachcafé" width="99" height="40">
       <span>by Exzellent</span>
     </a>
     <nav aria-label="Page">
@@ -34,56 +33,33 @@
   </div>
 
   <div class="hero-band">
-  <div class="wrap hero">
-    <div class="hero-copy">
-      <p class="hero-eyebrow">A German learning community for newcomers · Berlin &amp; Cottbus</p>
-      <h1><span>Meet people.</span> <span class="hl">Speak German.</span> <span>Feel at home.</span></h1>
-      <p class="hero-sub">New in Germany? Learn German with people who are on the same journey. Small tables, real conversations, and a community that keeps you going.</p>
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <p class="hero-label">Free German conversation evenings in Berlin and Cottbus</p>
+        <h1><span>Meet people.</span> <span class="hl">Speak German.</span> <span>Feel at home.</span></h1>
+        <p class="hero-sub">Two hours at a café table with other newcomers. Tables of four or five, grouped by level, with prompt cards so nobody is stuck for words.</p>
 
-      <ul class="hero-ways" aria-label="Ways we learn">
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h11v8H8.5L5 15.5v-3H3z"/><path d="M17 8.5h4v8h-2v3l-3.5-3H11v-1.5"/></svg>
-          Tandem tables
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5.5 10v8M10 10v8M14 10v8M18.5 10v8"/><path d="M3 20.5h18"/></svg>
-          Real-life German
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/></svg>
-          Weekly challenges
-        </li>
-      </ul>
-
-      <dl class="hero-facts">
-        <div><dt>When</dt><dd data-event="when"></dd></div>
-        <div><dt>Where</dt><dd data-event="where"></dd></div>
-        <div><dt>Price</dt><dd data-event="price"></dd></div>
-      </dl>
-
-      <div class="hero-actions">
-        <a class="hero-btn" href="#register">Save my free seat <span aria-hidden="true">→</span></a>
-        <a class="hero-link" href="#programme">See the programme</a>
+        <div class="hero-actions">
+          <a class="hero-btn" href="#register">Save my free seat</a>
+          <a class="hero-link" href="#programme">See the programme</a>
+        </div>
       </div>
 
-      <p class="hero-quiet">Working towards an exam? <a href="https://sprachwerk.exzellent.co">Sprachwerk is our goal-focused course <span aria-hidden="true">→</span></a></p>
-      <p class="hero-quiet">Were you sent a VIP pass? <a href="#register" class="js-pass">Activate it here</a></p>
-    </div>
+      <section class="board" aria-labelledby="sc-board-title">
+        <header class="board-head">
+          <h2 id="sc-board-title">Next dates</h2>
+          <p><span data-event="time"></span> · <span data-event="price"></span></p>
+        </header>
+        <ol class="board-list" id="sc-board"></ol>
+        <noscript><p class="board-empty"><strong>Dates in Berlin and Cottbus this month.</strong> To reserve a seat, write to contact@exzellent.co.</p></noscript>
+        <p class="board-foot" id="sc-board-foot" hidden><a href="#register"></a></p>
+      </section>
 
-    <div class="hero-art" aria-hidden="true">
-      <div class="art-disc"></div>
-      <div class="bubble bubble-1"><small>HALLO!</small>Wie geht's?</div>
-      <div class="bubble bubble-2">Alles gut, danke!</div>
-      <div class="bubble bubble-3">Woher kommst du?</div>
-      <div class="hero-ticket">
-        <div class="ticket-top"><span>SPRACH CAFÉ</span><span data-event="label"></span></div>
-        <div class="ticket-date" data-event="dateLong"></div>
-        <div class="ticket-line" data-event="timeVenue"></div>
-        <div class="ticket-tear"></div>
-        <div class="ticket-note" data-event="seatsNote"></div>
-      </div>
+      <p class="hero-quiet">
+        <a href="#register" class="js-pass">Activate a VIP pass</a>
+        <a href="https://sprachwerk.exzellent.co">Preparing for an exam? Sprachwerk</a>
+      </p>
     </div>
-  </div>
   </div>
 </header>
 
@@ -192,7 +168,7 @@
         <div><dt>Time</dt><dd><span data-event="time"></span><small>Same time on every date</small></dd></div>
         <div id="sc-places-after"><dt>Price</dt><dd>Free entry<small>Drinks at café prices</small></dd></div>
         <div><dt>Level</dt><dd>Beginners to fluent</dd></div>
-        <div><dt>VIP pass</dt><dd>Guaranteed reserved seat<small>Enter your serial number in the form to activate it</small></dd></div>
+        <div><dt>VIP pass</dt><dd>Guaranteed reserved seat<small>Enter your serial number in the form to activate it. Your Sprachwerk offer then holds for two days: pay within that time to keep it.</small></dd></div>
       </dl>
     </div>
 
@@ -307,7 +283,7 @@
       </details>
       <details>
         <summary>I was sent a VIP pass. What do I do?</summary>
-        <p>Enter the serial number printed on your pass when you register. That activates your guaranteed reserved seat. We validate the pass at the door, and your Sprachwerk discount is redeemed privately at the event.</p>
+        <p>Enter the serial number printed on your pass when you register. That activates your guaranteed reserved seat and your Sprachwerk discount. From the moment you activate, you have two days to pay for your course and keep the discount. After that the offer ends, and your seat at the café stays yours. We check the pass at the door.</p>
       </details>
       <details>
         <summary>Can I cancel?</summary>
@@ -340,7 +316,6 @@
 var EVENT = {
   time: "17:00–19:00",
   price: "Free entry",
-  seatsNote: "Free seat · first come, first served",
   places: [
     { city: "Berlin", venue: "Café Madame", address: "Mehringplatz 10, Kreuzberg",
       dates: ["2026-12-07", "2026-12-11", "2026-12-14", "2026-12-18", "2026-12-20", "2026-12-30"] },   // year-month-day
@@ -360,15 +335,26 @@ var PASS_TIERS = {
   GLD: { name: 'Gold', off: '40%' },
   DMD: { name: 'Diamond', off: '50%' }
 };
+// After activating a pass, the holder has this many days to pay and keep the Sprachwerk discount.
+var PASS_PAY_DAYS = 2;
 // --------------------------------------------------------------------------
 
-// Every date as one "session", sorted, with past dates dropped.
+// Every date as one "session", sorted. A date drops off once its evening has ended.
 var SESSIONS = (function () {
   var D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
       DE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
       M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
       now = new Date(), two = function (n) { return ('0' + n).slice(-2); },
-      today = now.getFullYear() + '-' + two(now.getMonth() + 1) + '-' + two(now.getDate()), all = [];
+      today = now.getFullYear() + '-' + two(now.getMonth() + 1) + '-' + two(now.getDate()),
+      clock = two(now.getHours()) + ':' + two(now.getMinutes()),
+      ends = EVENT.time.split('–')[1] || '23:59', all = [];
+  // The cafés run on Berlin time, so a visitor abroad sees the same "today" as the door does.
+  try {
+    var b = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(now).forEach(function (part) { b[part.type] = part.value; });
+    if (b.year && b.hour) { today = b.year + '-' + b.month + '-' + b.day; clock = b.hour + ':' + b.minute; }
+  } catch (e) { /* older browsers keep the visitor's own clock */ }
   EVENT.places.forEach(function (place) {
     place.dates.forEach(function (date) {
       var p = date.split('-').map(Number), wd = new Date(p[0], p[1] - 1, p[2]).getDay();
@@ -382,24 +368,38 @@ var SESSIONS = (function () {
     });
   });
   all.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
-  var upcoming = all.filter(function (s) { return s.date >= today; });
+  var upcoming = all.filter(function (s) { return s.date > today || (s.date === today && clock < ends); });
   return { upcoming: upcoming, next: upcoming[0] || null };
 })();
 
-// ---- Hero and "where" rows ------------------------------------------------
+// ---- Hero dates board and "where" rows -------------------------------------
 (function () {
-  var n = SESSIONS.next;
-  var text = {
-    when: n ? 'Next: ' + n.short + ' · ' + EVENT.time : 'New dates soon',
-    where: EVENT.places.map(function (p) { return p.venue + ', ' + p.city; }).join(' · '),
-    price: EVENT.price,
-    label: n ? n.place.city.toUpperCase() : '',
-    dateLong: n ? n.long : 'New dates soon',
-    timeVenue: n ? EVENT.time + ' · ' + n.place.venue : '',
-    seatsNote: EVENT.seatsNote,
-    time: EVENT.time
-  };
+  var text = { price: EVENT.price, time: EVENT.time };
   document.querySelectorAll('[data-event]').forEach(function (el) { el.textContent = text[el.getAttribute('data-event')] || ''; });
+
+  // Each row is a link to the form; the registration script ticks that date (data-pick).
+  var board = document.getElementById('sc-board'), foot = document.getElementById('sc-board-foot'),
+      up = SESSIONS.upcoming, make = function (tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; };
+  up.slice(0, 5).forEach(function (s) {
+    var li = make('li'), a = make('a'), date = make('span', 'board-date'), day = make('b'),
+        place = make('span', 'board-place'), city = make('b'), end = make('span', 'board-end'), go = make('span', 'board-go');
+    a.href = '#register'; a.setAttribute('data-pick', s.id);
+    a.setAttribute('aria-label', 'Reserve a seat on ' + s.long + (s.isToday ? ' (today)' : '') + ', ' + s.place.city + ', ' + s.place.venue);
+    day.textContent = s.wd + ' ' + s.day; date.append(day, ' ' + s.mon);
+    city.textContent = s.place.city; place.append(city, s.place.venue);
+    if (s.isToday) { var tag = make('span', 'board-tag'); tag.textContent = 'Today'; end.appendChild(tag); }
+    end.appendChild(go); a.append(date, place, end); li.appendChild(a); board.appendChild(li);
+  });
+  if (!up.length) {
+    var none = make('p', 'board-empty'), lead = make('strong');
+    lead.textContent = 'New dates are being planned.';
+    none.append(lead, 'Leave your details in the form and you will hear first.');
+    board.replaceWith(none);
+  }
+  if (up.length > 3) {
+    foot.firstElementChild.textContent = 'See all ' + up.length + ' dates';
+    foot.hidden = false;
+  }
 
   var anchor = document.getElementById('sc-places-after');
   EVENT.places.forEach(function (p) {
@@ -480,6 +480,14 @@ var SESSIONS = (function () {
       sub = document.getElementById('sc-sub'), doneText = document.getElementById('sc-done-text'),
       sub0 = sub.textContent, note0 = passNote.textContent, doneText0 = doneText.textContent;
 
+  // "two days", and the date that many days from now, in Berlin time ("Wed 9 December").
+  var payWindow = (['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][PASS_PAY_DAYS] || PASS_PAY_DAYS) + (PASS_PAY_DAYS === 1 ? ' day' : ' days');
+  function payBy() {
+    var due = new Date(Date.now() + PASS_PAY_DAYS * 86400000);
+    try { return due.toLocaleDateString('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', day: 'numeric', month: 'long' }).replace(',', ''); }
+    catch (e) { return due.toDateString(); }
+  }
+
   // Date tiles, one row per city.
   var datesBox = document.getElementById('sc-dates'), byId = {};
   EVENT.places.forEach(function (place) {
@@ -530,9 +538,9 @@ var SESSIONS = (function () {
     passBox.classList.toggle('is-bad', !p && !!raw && strict);
     if (p) {
       passIn.value = p.serial;
-      passNote.textContent = p.tier.name + ' VIP pass. Guaranteed reserved seat, and ' + p.tier.off + ' off Sprachwerk, redeemed privately at the event.';
+      passNote.textContent = p.tier.name + ' VIP pass. Guaranteed reserved seat, and ' + p.tier.off + ' off Sprachwerk if you pay within ' + payWindow + ' of activating.';
       title.textContent = 'Activate your ' + p.tier.name + ' pass';
-      sub.textContent = 'Guaranteed reserved seat · validated at the event';
+      sub.textContent = 'Guaranteed reserved seat · offer holds for ' + payWindow + ' after you activate';
       label = 'Activate my pass';
     } else {
       passNote.textContent = raw && strict ? 'That does not look like a pass serial. It is printed on your pass, like SC-GLD-0002.' : note0;
@@ -550,6 +558,11 @@ var SESSIONS = (function () {
   var fromLink = new URLSearchParams(location.search).get('pass');
   if (fromLink) { passIn.value = fromLink; document.getElementById('register').scrollIntoView(); }
   showPass(!!fromLink);
+  // A row on the hero dates board opens the form with that date ticked.
+  document.addEventListener('click', function (e) {
+    var row = e.target.closest ? e.target.closest('[data-pick]') : null;
+    if (row && pick(row.getAttribute('data-pick'))) showPass(false);
+  });
   document.querySelectorAll('.js-pass').forEach(function (a) {
     a.addEventListener('click', function () { setTimeout(function () { passIn.focus(); }, 0); });
   });
@@ -587,7 +600,11 @@ var SESSIONS = (function () {
     var q = new URLSearchParams(location.search);
     ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) data[k] = q.get(k); });
     data.access_key = WEB3FORMS_KEY;
-    if (pass) { data.pass_serial = pass.serial; data.pass_tier = pass.tier.name; data.pass_discount = pass.tier.off + ' off Sprachwerk'; }
+    var due = pass ? payBy() : '';
+    if (pass) {
+      data.pass_serial = pass.serial; data.pass_tier = pass.tier.name; data.pass_discount = pass.tier.off + ' off Sprachwerk';
+      data.pass_pay_by = due + ' (' + payWindow + ' after activation)';
+    }
     else { delete data.pass_serial; }
     var which = s ? s.place.city + ' ' + s.short : 'waitlist';
     data.subject = pass
@@ -609,7 +626,7 @@ var SESSIONS = (function () {
           ? 'Your ' + pass.tier.name + ' pass is activated' + (n ? ', ' + n : '') + '!'
           : (n ? 'See you there, ' + n + '!' : 'See you there!');
         doneText.textContent = pass
-          ? 'Your reserved seat is on our list under pass ' + pass.serial + '. Show the pass at the door, where we validate it. Your ' + pass.tier.off + ' Sprachwerk discount is redeemed privately at the event.'
+          ? 'Your reserved seat is on our list under pass ' + pass.serial + '. Show the pass at the door. To keep your ' + pass.tier.off + ' Sprachwerk discount, pay for your course by ' + due + '. We will email you the payment details.'
           : doneText0;
         ticket.textContent = '';
         if (s) ticket.append(s.long + ' · ' + EVENT.time, document.createElement('br'), s.place.venue + ', ' + s.place.address + ', ' + s.place.city);
