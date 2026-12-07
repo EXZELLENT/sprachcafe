@@ -515,10 +515,20 @@ h2 em { font-style: italic; color: var(--violet); }
 .game { max-width: 580px; }
 .game-frame { background: var(--sheet); border: 1px solid var(--ink); padding: 10px; box-shadow: 0 24px 50px -30px rgba(30, 21, 48, 0.5); }
 .game-pic { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-deep); }
-/* Closed: zoomed in on one detail. Open: the whole picture. Only opening is animated, so the next picture never flashes. */
-.game-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; transform: scale(var(--s)) translate(var(--x), var(--y)); }
-.game-pic svg.is-current { visibility: visible; }
+/* Closed: zoomed in on one detail. Open: the whole picture. Only opening is animated. */
+.game-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(var(--r, 0deg)) scale(var(--s, 1)) translate(var(--x, 0%), var(--y, 0%)); }
 .game.is-open .game-pic svg { transform: none; transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.game.is-swapping .game-pic svg { transition: none; }
+/* The paper leaf that sweeps across when a new picture comes. */
+.game-leaf { position: absolute; inset: 0; z-index: 2; background: var(--sheet); transform: translateX(104%); box-shadow: -18px 0 30px rgba(30, 21, 48, 0.25); pointer-events: none; }
+.game-pic.turn .game-leaf { animation: leaf 0.6s ease-in-out; }
+.game-pic.turn-back .game-leaf { animation: leaf 0.6s ease-in-out reverse; }
+@keyframes leaf { 0% { transform: translateX(104%); } 42%, 58% { transform: translateX(0); } 100% { transform: translateX(-104%); } }
+.game-bar { height: 4px; margin-top: 10px; background: var(--rule); }
+.game-bar span { display: block; height: 100%; width: 1%; background: var(--violet); transition: width 0.3s ease; }
+.game-back { width: 54px; height: 54px; flex: none; font: 400 1.4rem/1 var(--sans); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 3px; cursor: pointer; }
+.game-back:disabled { opacity: 0.35; cursor: default; }
+.game-back:not(:disabled):hover { background: var(--paper-deep); }
 .game-text { margin-top: 22px; min-height: 5.6rem; }
 .game-q { font: 500 clamp(1.55rem, 4vw, 2.1rem)/1.15 var(--serif); letter-spacing: -0.01em; }
 .game-q em { font-style: italic; color: var(--violet); }
@@ -529,5 +539,5 @@ h2 em { font-style: italic; color: var(--violet); }
 .game-more a { color: var(--violet); font-weight: 600; text-underline-offset: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .game.is-open .game-pic svg, .date span { transition: none; }
+  .game.is-open .game-pic svg, .date span, .game-bar span { transition: none; }
 }
